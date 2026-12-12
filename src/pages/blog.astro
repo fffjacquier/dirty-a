@@ -1,13 +1,13 @@
 ---
-import type { MarkdownInstance } from "astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/global.css";
 import BlogPost from "../components/BlogPost.astro";
-import type { Post } from "../types";
+import { getCollection } from "astro:content";
 
-const allPosts = Object.values(
-  import.meta.glob<MarkdownInstance<Post>>("./posts/*.md", { eager: true }),
-);
+// const allPosts = Object.values(
+//   import.meta.glob<MarkdownInstance<Post>>("./posts/*.md", { eager: true }),
+// );
+const allPosts = await getCollection("blog");
 const title = "Learning Blog LB";
 ---
 
@@ -16,7 +16,7 @@ const title = "Learning Blog LB";
 
   <ul>
     {allPosts.map((post) => (
-      <BlogPost post={post} />
+      <BlogPost url={`/posts/${post.id}/`} title={post.data.title} />
     ))}
   </ul>
 </BaseLayout>
